@@ -73,12 +73,12 @@
     <section class="row">
       <h2>How agent-written code ships</h2>
       <div>
-        <p>Agents write code fast, which makes checking it the bottleneck. I run every change, mine or an agent’s, through the same pipeline: a small software factory with an inspection at each station. It is packaged as a Claude Code plugin, so the agents follow it too.</p>
+        <p>Agents write code fast, which makes checking it the bottleneck. Every change, mine or an agent’s, goes through the same pipeline, scaled to its size: a small software factory with an inspection at each station. It is packaged as a Claude Code plugin, so the agents are steered through it too.</p>
         <dl class="items">
-          <div><dt>Intake</dt><dd>Before any code, each change is checked: is the problem real, is there a smaller fix, and how big is it? A typo goes straight through. A new mechanism needs a design first.</dd></div>
+          <div><dt>Intake</dt><dd>Before any code, each change is checked: is the problem real, is there a smaller fix, and how big is it? A typo gets a light review. A new mechanism needs a design first.</dd></div>
           <div><dt>Design review</dt><dd>A change with a design choice gets a written design, reviewed by independent agents and approved by a person before any code is written.</dd></div>
-          <div><dt>Tests by risk</dt><dd>Tests are written first and shown failing. Their rigour follows the risk: examples for glue code, property tests and mutation testing for money and permissions, model checking for concurrency.</dd></div>
-          <div><dt>Independent review</dt><dd>Before merge, three fresh reviewers check correctness, security and simplicity against the spec, and every fix is reviewed again. A person sees only the risky changes, with the diff and what breaks if it is wrong.</dd></div>
+          <div><dt>Tests by risk</dt><dd>Anything bigger than a typo starts with a test, written first and shown failing. The rigour follows the risk: examples for glue code, property tests and mutation testing for money and permissions, model checking for concurrency.</dd></div>
+          <div><dt>Independent review</dt><dd>Before merge, fresh reviewers check the change against its spec: one for a small fix, and three, for correctness, security and simplicity, for anything larger. Fixes are reviewed again, and a person sees only the risky changes, with the diff and what breaks if it is wrong.</dd></div>
         </dl>
         <p class="contact-line"><a href="https://github.com/sonicjoy/dev-flow">Read the pipeline on GitHub</a></p>
       </div>
