@@ -142,3 +142,8 @@ footer nav { display: flex; gap: 1.5rem; }
 
 /* Header links */
 .top nav { display: flex; gap: 1.5rem; }
+.top nav a { white-space: nowrap; }
+@media (max-width: 400px) {
+  .top { font-size: 0.95rem; }
+  .top nav { gap: 1rem; }
+}

@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Public projects: Sonicjoy Solutions</title>
-<meta name="description" content="Public projects by Joe Luo of Sonicjoy Solutions: coding agents, an issue triage agent, a booking portal with an AI assistant, and a concurrent link extractor.">
+<meta name="description" content="Public projects by Joe Luo of Sonicjoy Solutions: a coding agent harness, an issue triage agent, a booking portal with an AI assistant, and a concurrent link extractor.">
 <meta property="og:title" content="Public projects: Sonicjoy Solutions">
+<meta property="og:description" content="Public projects by Joe Luo of Sonicjoy Solutions, with code you can read and run.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314275A'/%3E%3Crect x='5' y='9' width='22' height='5' fill='none' stroke='%23EEF2F8' stroke-width='1.5'/%3E%3Crect x='5' y='18' width='6' height='5' fill='%23F2C230'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +20,7 @@
   <header class="top">
     <a class="brand" href="/">Sonicjoy Solutions</a>
     <nav aria-label="Main">
-      <a href="/projects/">Projects</a>
+      <a href="/projects/" aria-current="page">Projects</a>
       <a href="mailto:joe.luo@sonicjoy-solutions.com?subject=Agent-first%20engineering%3A%20scoping%20call">Email Joe</a>
     </nav>
   </header>
@@ -33,7 +34,7 @@
     <section class="row" id="generic-coding-agent">
       <h2>Generic coding agent</h2>
       <div>
-        <p>A harness for autonomous coding agents with a pluggable model backend. Given a task or an issue, it plans, edits the code, runs checks and iterates until the model calls it finished or the step budget runs out. Commands run in Docker, and destructive shell patterns are blocked.</p>
+        <p>A harness for autonomous coding agents with a pluggable model backend. Given a task or an issue, it reasons, edits the code, runs checks and iterates until the model says it is finished or the step budget runs out. Commands run in Docker, and destructive shell patterns are blocked.</p>
         <p>It reads AGENTS.md and Skills, routes each step to a model by strength, speed or cost, and can run plan, implement and review as separate stages. An optional hosted service keeps durable jobs with retries and publishes results to GitHub or GitLab.</p>
         <dl class="items">
           <div><dt>Stack</dt><dd>Python, uv, Docker, SQLite for the hosted service.</dd></div>
@@ -46,7 +47,7 @@
       <h2>Issue triage agent</h2>
       <div>
         <p>An agent that triages GitHub issues for any repository: it picks labels and a milestone, flags possible duplicates and regressions, and drafts a triage comment. A human approves each triage, and applying it is a dry run, so nothing is written to GitHub.</p>
-        <p>It is built twice, on the same tools and prompts, to compare LangGraph with the OpenAI Agents SDK. It is also the demo agent for my agent flight recorder, so it is deliberately plain and makes real mistakes worth studying.</p>
+        <p>It is built twice, on the same tools and prompts, to compare LangGraph with the OpenAI Agents SDK. It is also the demo agent for my <a href="https://github.com/sonicjoy/agent-flight-recorder">Agent Flight Recorder</a>, so it is deliberately plain and makes real mistakes worth studying.</p>
         <dl class="items">
           <div><dt>Stack</dt><dd>Python, LangGraph, OpenAI Agents SDK. Runs on Google, OpenAI or Anthropic models.</dd></div>
           <div><dt>Links</dt><dd><a href="https://github.com/sonicjoy/issue-triage-agent">Code on GitHub</a></dd></div>
