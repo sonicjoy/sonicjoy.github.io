@@ -31,6 +31,19 @@
       <p class="lede">My client work is private. These projects are public, so you can read the code, run it and judge how I work.</p>
     </section>
 
+    <section class="row" id="dev-flow">
+      <h2>dev-flow</h2>
+      <div>
+        <p>The pipeline I put every change through, packaged as a Claude Code plugin so that agents follow it too. An intake step sizes each change and routes it: trivial fixes get a light review, small fixes start from a failing test, and anything with a design choice gets a written design that a person approves before any code is written.</p>
+        <p>Tests are written first, at one of five tiers chosen by risk, from example tests up to mutation testing, model checking and formal proof. Before merge, three independent reviewers check correctness, security and simplicity, every fix is reviewed again, and a person sees only the risky changes. A hook blocks agent edits until the change has been sized.</p>
+        <dl class="items">
+          <div><dt>Stack</dt><dd>Claude Code skills, agents and hooks; Python for the hooks and tests. The design stage is adapted from Google’s Elephant-Goldfish Model. Apache-2.0.</dd></div>
+          <div><dt>Status</dt><dd>I use it every day, but it isn’t packaged for other teams yet.</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/sonicjoy/dev-flow">Code on GitHub</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
     <section class="row" id="generic-coding-agent">
       <h2>Generic coding agent</h2>
       <div>
