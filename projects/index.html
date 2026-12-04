@@ -58,7 +58,7 @@
     <section class="row" id="agent-flight-recorder">
       <h2>Agent Flight Recorder</h2>
       <div>
-        <p>A tool that records every AI agent run, replays it as a timeline, groups failed runs by how they went wrong, and turns them into eval cases graded against a committed baseline, so a change that makes the agent worse shows up.</p>
+        <p>A tool that records every AI agent run, replays it as a timeline, groups failed runs by how they went wrong, and drafts eval cases from them. The cases you keep are graded against a committed baseline, so a change that makes the agent worse shows up.</p>
         <p>It takes runs from any agent that exports OpenTelemetry over OTLP/HTTP, and from Claude Code sessions, and redacts secrets, email addresses and phone numbers before storing anything. The issue triage agent above is its demo agent.</p>
         <figure class="shots">
           <picture>
