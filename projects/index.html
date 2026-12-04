@@ -47,17 +47,29 @@
       <h2>Issue triage agent</h2>
       <div>
         <p>An agent that triages GitHub issues for any repository: it picks labels and a milestone, flags possible duplicates and regressions, and drafts a triage comment. A human approves each triage, and applying it is a dry run, so nothing is written to GitHub.</p>
-        <p>It is built twice, on the same tools and prompts, to compare LangGraph with the OpenAI Agents SDK. It is also the demo agent for my <a href="https://github.com/sonicjoy/agent-flight-recorder">Agent Flight Recorder</a>, so it is deliberately plain and makes real mistakes worth studying.</p>
+        <p>It is built twice, on the same tools and prompts, to compare LangGraph with the OpenAI Agents SDK. It is also the demo agent for my <a href="/projects/#agent-flight-recorder">Agent Flight Recorder</a>, so it is deliberately plain and makes real mistakes worth studying.</p>
+        <dl class="items">
+          <div><dt>Stack</dt><dd>Python, LangGraph, OpenAI Agents SDK. Runs on Google, OpenAI or Anthropic models.</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/sonicjoy/issue-triage-agent">Code on GitHub</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="row" id="agent-flight-recorder">
+      <h2>Agent Flight Recorder</h2>
+      <div>
+        <p>A tool that records every AI agent run, replays it as a timeline, groups failed runs by how they went wrong, and turns them into eval cases graded against a committed baseline, so a change that makes the agent worse shows up.</p>
+        <p>It takes runs from any agent that exports OpenTelemetry over OTLP/HTTP, and from Claude Code sessions, and redacts secrets and personal data before storing anything. The issue triage agent above is its demo agent.</p>
         <figure class="shots">
           <picture>
             <source srcset="/projects/img/afr-demo-still.png" media="(prefers-reduced-motion: reduce)">
             <img src="/projects/img/afr-demo.gif" width="1280" height="800" loading="lazy" alt="Agent Flight Recorder demo: the issue triager runs and its trace is recorded with tokens and cost; the run replays as a timeline with its grades; afr analyse groups failed runs and drafts an eval case; afr eval grade fails on a planted regression">
           </picture>
-          <figcaption>Record, replay, group failures, draft a case, catch a regression. Real runs and real command output, trimmed; the regression in the last scene was planted for the demo. Try the <a href="https://replay-ui-production.up.railway.app/">live replay</a>.</figcaption>
+          <figcaption>Record, replay, group failures, draft a case, catch a regression. Real runs and real command output, trimmed; the regression in the last scene was planted for the demo.</figcaption>
         </figure>
         <dl class="items">
-          <div><dt>Stack</dt><dd>Python, LangGraph, OpenAI Agents SDK. Runs on Google, OpenAI or Anthropic models.</dd></div>
-          <div><dt>Links</dt><dd><a href="https://github.com/sonicjoy/issue-triage-agent">Code on GitHub</a></dd></div>
+          <div><dt>Stack</dt><dd>Python, FastAPI, PostgreSQL with pgvector, OpenTelemetry, an MCP server, and a React and TypeScript replay UI. Runs with Docker Compose.</dd></div>
+          <div><dt>Links</dt><dd><a href="https://replay-ui-production.up.railway.app/">Live replay</a> · <a href="https://github.com/sonicjoy/agent-flight-recorder">Code on GitHub</a></dd></div>
         </dl>
       </div>
     </section>
