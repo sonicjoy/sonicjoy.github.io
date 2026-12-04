@@ -48,6 +48,21 @@
       <div>
         <p>An agent that triages GitHub issues for any repository: it picks labels and a milestone, flags possible duplicates and regressions, and drafts a triage comment. A human approves each triage, and applying it is a dry run, so nothing is written to GitHub.</p>
         <p>It is built twice, on the same tools and prompts, to compare LangGraph with the OpenAI Agents SDK. It is also the demo agent for my <a href="https://github.com/sonicjoy/agent-flight-recorder">Agent Flight Recorder</a>, so it is deliberately plain and makes real mistakes worth studying.</p>
+        <div class="shots">
+          <figure class="wide">
+            <a href="https://replay-ui-production.up.railway.app/#/"><img src="/projects/img/afr-runs.png" width="1000" height="488" loading="lazy" alt="Agent Flight Recorder replay: a table of recorded runs with agent, state, start time, duration, tokens, cost and failure-mode tags such as wrong-label and missed-label"></a>
+            <figcaption>Recorded runs, with tokens, cost and failure modes for each.</figcaption>
+          </figure>
+          <figure>
+            <a href="https://replay-ui-production.up.railway.app/#/runs/2cf92a15-eb17-485a-ba29-d6a010cac180"><img src="/projects/img/afr-run-detail.png" width="1000" height="584" loading="lazy" alt="One recorded Claude Code session as a timeline of model calls, tool calls and subagents, each with its tokens, cost and duration"></a>
+            <figcaption>One run as a timeline of model calls, tool calls and subagents.</figcaption>
+          </figure>
+          <figure>
+            <a href="https://replay-ui-production.up.railway.app/#/runs/2cf92a15-eb17-485a-ba29-d6a010cac180"><img src="/projects/img/afr-span.png" width="600" height="622" loading="lazy" alt="One model call opened from the timeline: status, model, duration, tokens and cost, then its recorded input and output, here the tool calls that wrote fizzbuzz.py"></a>
+            <figcaption>One model call opened: tokens, cost and its recorded output.</figcaption>
+          </figure>
+        </div>
+        <p>The screenshots link to the <a href="https://replay-ui-production.up.railway.app/#/">live replay</a> of recorded demo runs.</p>
         <dl class="items">
           <div><dt>Stack</dt><dd>Python, LangGraph, OpenAI Agents SDK. Runs on Google, OpenAI or Anthropic models.</dd></div>
           <div><dt>Links</dt><dd><a href="https://github.com/sonicjoy/issue-triage-agent">Code on GitHub</a></dd></div>
