@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Public projects: Sonicjoy Solutions</title>
-<meta name="description" content="Public projects by Joe Luo of Sonicjoy Solutions: a coding agent harness, an issue triage agent, a booking portal with an AI assistant, and a concurrent link extractor.">
+<meta name="description" content="Public projects by Joe Luo of Sonicjoy Solutions: a coding agent harness, an issue triage agent, a booking portal with an AI assistant, and a superhero lookup with an MCP server.">
 <meta property="og:title" content="Public projects: Sonicjoy Solutions">
 <meta property="og:description" content="Public projects by Joe Luo of Sonicjoy Solutions, with code you can read and run.">
 <meta property="og:type" content="website">
@@ -86,14 +86,14 @@
       </div>
     </section>
 
-    <section class="row" id="async-link-extractor">
-      <h2>Async link extractor</h2>
+    <section class="row" id="hero-lookup">
+      <h2>Hero lookup</h2>
       <div>
-        <p>A concurrent web link extractor built on Python asyncio. Fetch workers download pages onto a bounded queue, and consumers extract the links in worker threads and write one JSON line per input URL. When the queue is full it can either block or drop the oldest page, and a CI benchmark checks both behaviours.</p>
-        <p>It has been run against 1,000 real pages on 641 sites, with the logs published, and has 100% line and branch test coverage.</p>
+        <p>Superhero search and details for two kinds of user: a person, through a web page, and an AI agent, through an MCP server. The agent gets three read-only tools: search by name or stat, fetch full details, and build a squad. The web page and the MCP server answer from the same local cache, so once it is loaded, lookups still work when the source API is down or its request budget is spent.</p>
+        <p>Answers say when a value is unknown and how old the data is. The MCP server opens the database read-only, holds no API token and makes no API calls. The repository includes the full design document and a log of the decisions I made during the build, including where I overruled the coding agent.</p>
         <dl class="items">
-          <div><dt>Stack</dt><dd>Python 3.13+, asyncio, httpx, the standard library’s HTML parser.</dd></div>
-          <div><dt>Links</dt><dd><a href="https://github.com/sonicjoy/async-link-extractor">Code on GitHub</a></dd></div>
+          <div><dt>Stack</dt><dd>.NET 10, Blazor, SQLite, the MCP C# SDK.</dd></div>
+          <div><dt>Links</dt><dd><a href="https://github.com/sonicjoy/hero-lookup">Code on GitHub</a></dd></div>
         </dl>
       </div>
     </section>
